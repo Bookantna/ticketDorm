@@ -1,0 +1,42 @@
+# Production-like stack: PostgreSQL + TicketDorm (prod profile).
+#
+#   cp .env.example .env    # then set JWT_SECRET and POSTGRES_PASSWORD
+#   docker compose up --build
+#
+# Open http://localhost:8080. Set SEED_DEMO=true in .env to load the demo building and accounts.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ticketdorm
+      POSTGRES_USER: ticketdorm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketdorm -d ticketdorm"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/ticketdorm
+      DATABASE_USERNAME: ticketdorm
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (at least 32 characters)}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      # Browsers accept Secure cookies on http://localhost. Behind a real domain, serve over HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+    ports:
+      - "${PORT:-8080}:8080"
+
+volumes:
+  db-data:

@@ -1,0 +1,5 @@
+package com.ticketdorm.ticket;
+
+public enum Category {
+    PLUMBING, ELECTRICAL, HEATING_COOLING, FURNITURE, APPLIANCE, INTERNET, CLEANING, PEST, SECURITY, OTHER
+}
