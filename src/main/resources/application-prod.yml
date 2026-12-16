@@ -1,0 +1,23 @@
+# Production profile: PostgreSQL, secure cookies, no demo data.
+# Required environment: DATABASE_URL, DATABASE_USERNAME, DATABASE_PASSWORD, JWT_SECRET
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL_SIZE:10}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  cookie:
+    secure: ${COOKIE_SECURE:true}
+  seed:
+    demo: ${SEED_DEMO:false}
+
+springdoc:
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}

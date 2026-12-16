@@ -1,1 +1,23 @@
+# Build output
+target/
+web/dist/
+web/node_modules/
+web/test-results/
+web/playwright-report/
+web/blob-report/
+
+# IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Legacy
 it-support-ticket-system/
